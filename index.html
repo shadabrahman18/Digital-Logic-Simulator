@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Logic Simulator | ECE Edition</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>Logic<span>Lab</span></h2>
+                <p>ENGINEERING SUITE</p>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#simulator" class="nav-link">
+                <span>⌘</span> Gate Simulator
+            </a>
+
+            <a href="#truth-table" class="nav-link">
+                <span>▤</span> Truth Tables
+            </a>
+
+            <a href="#information" class="nav-link">
+                <span>ⓘ</span> Gate Information
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-card">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>System Online</strong>
+                    <p>All gates operational</p>
+                </div>
+            </div>
+
+            <div class="version">
+                DIGITAL LOGIC SIMULATOR<br>
+                Version 1.0.0
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Workspace / Simulator</p>
+                <h1>Digital Logic Simulator</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span></span> LIVE SIMULATION
+                </div>
+
+                <div class="profile">
+                    ECE
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- INTRO -->
+
+        <section class="welcome">
+
+            <div>
+                <span class="eyebrow">DIGITAL ELECTRONICS LAB</span>
+
+                <h2>Explore. Simulate. Understand.</h2>
+
+                <p>
+                    An interactive environment to explore digital
+                    logic gates, test binary inputs and understand
+                    Boolean operations in real time.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <div class="chip">
+                    <span>LOGIC</span>
+                    <strong>01</strong>
+                    <span>GATES</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- GATE SELECTION -->
+
+        <section class="section" id="simulator">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COMPONENT LIBRARY</span>
+                    <h2>Select Logic Gate</h2>
+                    <p>Choose a gate to begin your simulation.</p>
+                </div>
+
+                <span class="count-badge">07 GATES AVAILABLE</span>
+            </div>
+
+            <div class="gate-grid">
+
+                <button class="gate-card selected" data-gate="AND">
+                    <span class="gate-symbol">AND</span>
+                    <strong>AND Gate</strong>
+                    <small>Logical conjunction</small>
+                </button>
+
+                <button class="gate-card" data-gate="OR">
+                    <span class="gate-symbol">OR</span>
+                    <strong>OR Gate</strong>
+                    <small>Logical disjunction</small>
+                </button>
+
+                <button class="gate-card" data-gate="NOT">
+                    <span class="gate-symbol">NOT</span>
+                    <strong>NOT Gate</strong>
+                    <small>Logical inversion</small>
+                </button>
+
+                <button class="gate-card" data-gate="NAND">
+                    <span class="gate-symbol">NAND</span>
+                    <strong>NAND Gate</strong>
+                    <small>Universal gate</small>
+                </button>
+
+                <button class="gate-card" data-gate="NOR">
+                    <span class="gate-symbol">NOR</span>
+                    <strong>NOR Gate</strong>
+                    <small>Universal gate</small>
+                </button>
+
+                <button class="gate-card" data-gate="XOR">
+                    <span class="gate-symbol">XOR</span>
+                    <strong>XOR Gate</strong>
+                    <small>Exclusive OR</small>
+                </button>
+
+                <button class="gate-card" data-gate="XNOR">
+                    <span class="gate-symbol">XNOR</span>
+                    <strong>XNOR Gate</strong>
+                    <small>Exclusive NOR</small>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIMULATOR PANEL -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LIVE ENVIRONMENT</span>
+                    <h2 id="simTitle">AND Gate Simulator</h2>
+                    <p>Configure your binary inputs below.</p>
+                </div>
+
+                <span class="running-badge">
+                    <span></span> RUNNING
+                </span>
+            </div>
+
+
+            <div class="simulator-panel">
+
+                <!-- INPUT A -->
+
+                <div class="signal-box">
+
+                    <span class="signal-label">INPUT A</span>
+
+                    <div class="binary-display" id="displayA">0</div>
+
+                    <div class="binary-buttons">
+                        <button class="binary-btn active" data-input="A" data-value="0">0</button>
+                        <button class="binary-btn" data-input="A" data-value="1">1</button>
+                    </div>
+
+                    <small>Binary Signal</small>
+
+                </div>
+
+
+                <!-- GATE -->
+
+                <div class="logic-center">
+
+                    <div class="signal-line"></div>
+
+                    <div class="logic-symbol" id="logicSymbol">
+                        AND
+                    </div>
+
+                    <div class="signal-line"></div>
+
+                    <span class="gate-type">LOGIC OPERATION</span>
+
+                </div>
+
+
+                <!-- INPUT B -->
+
+                <div class="signal-box" id="inputBBox">
+
+                    <span class="signal-label">INPUT B</span>
+
+                    <div class="binary-display" id="displayB">0</div>
+
+                    <div class="binary-buttons">
+                        <button class="binary-btn active" data-input="B" data-value="0">0</button>
+                        <button class="binary-btn" data-input="B" data-value="1">1</button>
+                    </div>
+
+                    <small>Binary Signal</small>
+
+                </div>
+
+
+                <!-- OUTPUT -->
+
+                <div class="output-box">
+
+                    <span class="signal-label">OUTPUT Y</span>
+
+                    <div class="output-display" id="output">0</div>
+
+                    <span class="output-status" id="outputStatus">LOW STATE</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="simulator-footer">
+
+                <div class="expression">
+                    <span>BOOLEAN EXPRESSION</span>
+                    <strong id="expression">Y = A · B</strong>
+                </div>
+
+                <button class="reset-button" id="resetBtn">
+                    ↻ Reset Inputs
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUTH TABLE -->
+
+        <section class="section" id="truth-table">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LOGIC REFERENCE</span>
+                    <h2>Truth Table</h2>
+                    <p>Complete output combinations for the selected gate.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead id="tableHead"></thead>
+
+                    <tbody id="tableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+
+        <section class="section" id="information">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">LEARNING CENTER</span>
+                    <h2>Gate Information</h2>
+                    <p>Understand the selected logic operation.</p>
+                </div>
+            </div>
+
+            <div class="information-card">
+
+                <div class="info-icon" id="infoIcon">A·B</div>
+
+                <div>
+                    <h3 id="infoTitle">AND Gate</h3>
+
+                    <p id="gateInfo">
+                        AND Gate gives output 1 only when both
+                        inputs are 1.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+    <div>
+        <strong>LogicLab</strong>
+        <p>Digital Logic Simulator</p>
+        <p class="developer-credit">
+            Built by <span>Shadab Rahman</span>
+        </p>
+    </div>
+
+    <p>Designed for Digital Electronics Learning</p>
+</footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
