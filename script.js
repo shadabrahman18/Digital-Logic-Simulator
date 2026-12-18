@@ -4,14 +4,11 @@
 // DIGITAL LOGIC SIMULATOR
 // =====================================
 
-// Default Values
-
 let currentGate = "AND";
 let inputA = 0;
 let inputB = 0;
 
-
-// HTML Elements
+// HTML ELEMENTS
 
 const gateCards = document.querySelectorAll(".gate-card");
 const binaryButtons = document.querySelectorAll(".binary-btn");
@@ -26,7 +23,6 @@ const output = document.getElementById("output");
 const outputStatus = document.getElementById("outputStatus");
 
 const inputBBox = document.getElementById("inputBBox");
-
 const expression = document.getElementById("expression");
 
 const tableHead = document.getElementById("tableHead");
@@ -37,7 +33,6 @@ const infoIcon = document.getElementById("infoIcon");
 const gateInfo = document.getElementById("gateInfo");
 
 const resetBtn = document.getElementById("resetBtn");
-
 
 // =====================================
 // GATE INFORMATION
@@ -60,21 +55,21 @@ const gateDetails = {
     },
 
     NOT: {
-        expression: "Y = A̅",
+        expression: "Y = <span class='overline'>A</span>",
         symbol: "A̅",
         description:
             "NOT Gate is an inverter. It produces the opposite of its input. When input is 0, output is 1 and vice versa."
     },
 
     NAND: {
-        expression: "Y = (A · B)̅",
+        expression: "Y = <span class='overline'>(A · B)</span>",
         symbol: "NAND",
         description:
             "NAND Gate is the complement of AND Gate. Its output is 0 only when both inputs are 1. It is a universal logic gate."
     },
 
     NOR: {
-        expression: "Y = (A + B)̅",
+        expression: "Y = <span class='overline'>(A + B)</span>",
         symbol: "NOR",
         description:
             "NOR Gate is the complement of OR Gate. It produces output 1 only when both inputs are 0. It is also a universal gate."
@@ -88,14 +83,13 @@ const gateDetails = {
     },
 
     XNOR: {
-        expression: "Y = (A ⊕ B)̅",
+        expression: "Y = <span class='overline'>(A ⊕ B)</span>",
         symbol: "XNOR",
         description:
             "XNOR Gate produces output 1 when both inputs are the same. It produces output 0 when the inputs are different."
     }
 
 };
-
 
 // =====================================
 // LOGIC CALCULATION ENGINE
@@ -105,33 +99,17 @@ function calculateOutput(gate, a, b) {
 
     switch (gate) {
 
-        case "AND":
-            return a & b;
+        case "AND": return a & b;
+        case "OR": return a | b;
+        case "NOT": return 1 - a;
+        case "NAND": return 1 - (a & b);
+        case "NOR": return 1 - (a | b);
+        case "XOR": return a ^ b;
+        case "XNOR": return 1 - (a ^ b);
 
-        case "OR":
-            return a | b;
-
-        case "NOT":
-            return 1 - a;
-
-        case "NAND":
-            return 1 - (a & b);
-
-        case "NOR":
-            return 1 - (a | b);
-
-        case "XOR":
-            return a ^ b;
-
-        case "XNOR":
-            return 1 - (a ^ b);
-
-        default:
-            return 0;
+        default: return 0;
     }
-
 }
-
 
 // =====================================
 // UPDATE BINARY BUTTONS
@@ -156,7 +134,6 @@ function updateBinaryButtons() {
 
 }
 
-
 // =====================================
 // UPDATE SIMULATOR
 // =====================================
@@ -169,26 +146,16 @@ function updateSimulator() {
         inputB
     );
 
-    // Update Heading
-
     simTitle.textContent =
         currentGate + " Gate Simulator";
 
-    // Update Gate Symbol
-
     logicSymbol.textContent = currentGate;
-
-    // Update Inputs
 
     displayA.textContent = inputA;
     displayB.textContent = inputB;
 
-    // Hide Input B for NOT Gate
-
     inputBBox.style.display =
         currentGate === "NOT" ? "none" : "block";
-
-    // Update Output
 
     output.textContent = result;
 
@@ -201,12 +168,12 @@ function updateSimulator() {
     output.style.color =
         result === 1 ? "#35d69b" : "#dce8f7";
 
-    // Update Boolean Expression
+    // BOOLEAN EXPRESSION
 
-    expression.textContent =
+    expression.innerHTML =
         gateDetails[currentGate].expression;
 
-    // Update Information
+    // INFORMATION
 
     infoTitle.textContent =
         currentGate + " Gate";
@@ -217,16 +184,10 @@ function updateSimulator() {
     gateInfo.textContent =
         gateDetails[currentGate].description;
 
-    // Update Buttons
-
     updateBinaryButtons();
-
-    // Update Truth Table
-
     generateTruthTable();
 
 }
-
 
 // =====================================
 // GENERATE TRUTH TABLE
@@ -247,10 +208,7 @@ function generateTruthTable() {
 
         for (let a = 0; a <= 1; a++) {
 
-            const result = calculateOutput(
-                "NOT", a, 0
-            );
-
+            const result = calculateOutput("NOT", a, 0);
             const row = document.createElement("tr");
 
             if (a === inputA) {
@@ -263,7 +221,6 @@ function generateTruthTable() {
             `;
 
             tableBody.appendChild(row);
-
         }
 
     } else {
@@ -297,15 +254,10 @@ function generateTruthTable() {
                 `;
 
                 tableBody.appendChild(row);
-
             }
-
         }
-
     }
-
 }
-
 
 // =====================================
 // SELECT LOGIC GATE
@@ -329,7 +281,6 @@ gateCards.forEach(card => {
 
 });
 
-
 // =====================================
 // SELECT INPUT 0 OR 1
 // =====================================
@@ -342,13 +293,9 @@ binaryButtons.forEach(button => {
         const value = Number(button.dataset.value);
 
         if (input === "A") {
-
             inputA = value;
-
         } else {
-
             inputB = value;
-
         }
 
         updateSimulator();
@@ -356,7 +303,6 @@ binaryButtons.forEach(button => {
     });
 
 });
-
 
 // =====================================
 // RESET SIMULATOR
@@ -370,7 +316,6 @@ resetBtn.addEventListener("click", () => {
     updateSimulator();
 
 });
-
 
 // =====================================
 // NAVIGATION ACTIVE STATE
@@ -391,7 +336,6 @@ navLinks.forEach(link => {
     });
 
 });
-
 
 // =====================================
 // START APPLICATION
