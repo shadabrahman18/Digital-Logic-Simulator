@@ -18,8 +18,6 @@
 
 <div class="app">
 
-    <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <div class="brand">
@@ -67,12 +65,7 @@
 
     </aside>
 
-
-    <!-- MAIN CONTENT -->
-
     <main class="main-content" id="dashboard">
-
-        <!-- TOPBAR -->
 
         <header class="topbar">
 
@@ -86,15 +79,10 @@
                     <span></span> LIVE SIMULATION
                 </div>
 
-                <div class="profile">
-                    ECE
-                </div>
+                <div class="profile">ECE</div>
             </div>
 
         </header>
-
-
-        <!-- INTRO -->
 
         <section class="welcome">
 
@@ -119,9 +107,6 @@
             </div>
 
         </section>
-
-
-        <!-- GATE SELECTION -->
 
         <section class="section" id="simulator">
 
@@ -183,9 +168,6 @@
 
         </section>
 
-
-        <!-- SIMULATOR PANEL -->
-
         <section class="section">
 
             <div class="section-heading">
@@ -200,61 +182,66 @@
                 </span>
             </div>
 
-
             <div class="simulator-panel">
 
-                <!-- INPUT A -->
+                <!-- INPUT CONTROLS -->
 
-                <div class="signal-box">
+                <div class="inputs-group">
 
-                    <span class="signal-label">INPUT A</span>
+                    <div class="signal-box">
 
-                    <div class="binary-display" id="displayA">0</div>
+                        <span class="signal-label">INPUT A</span>
 
-                    <div class="binary-buttons">
-                        <button class="binary-btn active" data-input="A" data-value="0">0</button>
-                        <button class="binary-btn" data-input="A" data-value="1">1</button>
+                        <div class="binary-display" id="displayA">0</div>
+
+                        <div class="binary-buttons">
+                            <button class="binary-btn active" data-input="A" data-value="0">0</button>
+                            <button class="binary-btn" data-input="A" data-value="1">1</button>
+                        </div>
+
+                        <small>Binary Input</small>
+
                     </div>
 
-                    <small>Binary Signal</small>
+                    <div class="signal-box" id="inputBBox">
+
+                        <span class="signal-label">INPUT B</span>
+
+                        <div class="binary-display" id="displayB">0</div>
+
+                        <div class="binary-buttons">
+                            <button class="binary-btn active" data-input="B" data-value="0">0</button>
+                            <button class="binary-btn" data-input="B" data-value="1">1</button>
+                        </div>
+
+                        <small>Binary Input</small>
+
+                    </div>
 
                 </div>
 
-
-                <!-- GATE -->
+                <!-- ACTUAL LOGIC GATE SVG -->
 
                 <div class="logic-center">
 
-                    <div class="signal-line"></div>
+                    <div class="logic-diagram">
 
-                    <div class="logic-symbol" id="logicSymbol">
-                        AND
+                        <svg
+                            id="gateSymbol"
+                            class="gate-svg"
+                            viewBox="0 0 360 190"
+                            role="img"
+                            aria-label="AND logic gate circuit diagram">
+
+                            <!-- JavaScript draws the selected gate here -->
+
+                        </svg>
+
                     </div>
 
-                    <div class="signal-line"></div>
-
-                    <span class="gate-type">LOGIC OPERATION</span>
+                    <span class="gate-type" id="gateTypeLabel">AND GATE</span>
 
                 </div>
-
-
-                <!-- INPUT B -->
-
-                <div class="signal-box" id="inputBBox">
-
-                    <span class="signal-label">INPUT B</span>
-
-                    <div class="binary-display" id="displayB">0</div>
-
-                    <div class="binary-buttons">
-                        <button class="binary-btn active" data-input="B" data-value="0">0</button>
-                        <button class="binary-btn" data-input="B" data-value="1">1</button>
-                    </div>
-
-                    <small>Binary Signal</small>
-
-                </div>
-
 
                 <!-- OUTPUT -->
 
@@ -264,12 +251,13 @@
 
                     <div class="output-display" id="output">0</div>
 
-                    <span class="output-status" id="outputStatus">LOW STATE</span>
+                    <span class="output-status" id="outputStatus">
+                        LOW STATE
+                    </span>
 
                 </div>
 
             </div>
-
 
             <div class="simulator-footer">
 
@@ -286,9 +274,6 @@
 
         </section>
 
-
-        <!-- TRUTH TABLE -->
-
         <section class="section" id="truth-table">
 
             <div class="section-heading">
@@ -302,19 +287,13 @@
             <div class="table-container">
 
                 <table>
-
                     <thead id="tableHead"></thead>
-
                     <tbody id="tableBody"></tbody>
-
                 </table>
 
             </div>
 
         </section>
-
-
-        <!-- INFORMATION -->
 
         <section class="section" id="information">
 
@@ -343,20 +322,20 @@
 
         </section>
 
-
-        <!-- FOOTER -->
-
         <footer>
-    <div>
-        <strong>LogicLab</strong>
-        <p>Digital Logic Simulator</p>
-        <p class="developer-credit">
-            Built by <span>Shadab Rahman</span>
-        </p>
-    </div>
 
-    <p>Designed for Digital Electronics Learning</p>
-</footer>
+            <div>
+                <strong>LogicLab</strong>
+                <p>Digital Logic Simulator</p>
+
+                <p class="developer-credit">
+                    Built by <span>Shadab Rahman</span>
+                </p>
+            </div>
+
+            <p>Designed for Digital Electronics Learning</p>
+
+        </footer>
 
     </main>
 

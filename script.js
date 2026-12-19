@@ -14,7 +14,9 @@ const gateCards = document.querySelectorAll(".gate-card");
 const binaryButtons = document.querySelectorAll(".binary-btn");
 
 const simTitle = document.getElementById("simTitle");
-const logicSymbol = document.getElementById("logicSymbol");
+const gateSymbol = document.getElementById("gateSymbol");
+
+const gateTypeLabel = document.querySelector(".gate-type");
 
 const displayA = document.getElementById("displayA");
 const displayB = document.getElementById("displayB");
@@ -109,6 +111,217 @@ function calculateOutput(gate, a, b) {
 
         default: return 0;
     }
+
+}
+
+// =====================================
+// GENERATE LOGIC GATE SVG
+// =====================================
+
+function generateGateSVG(gate) {
+
+    const isNot = gate === "NOT";
+    const isNand = gate === "NAND";
+    const isNor = gate === "NOR";
+    const isXor = gate === "XOR";
+    const isXnor = gate === "XNOR";
+
+    const isExclusive = isXor || isXnor;
+
+    let body = "";
+    let inputs = "";
+    let outputPart = "";
+
+    const inputEndX =
+        isExclusive ? 110 :
+        (gate === "OR" || isNor) ? 131 :
+        (isNot || gate === "AND" || isNand) ? 121 :
+        125;
+
+    if (isNot) {
+
+        inputs = `
+            <line class="gate-wire"
+                x1="30" y1="95"
+                x2="${inputEndX}" y2="95"/>
+
+            <text class="signal-label-svg"
+                x="17" y="95">A</text>
+        `;
+
+    } else {
+
+        inputs = `
+            <line class="gate-wire"
+                x1="30" y1="65"
+                x2="${inputEndX}" y2="65"/>
+
+            <line class="gate-wire"
+                x1="30" y1="125"
+                x2="${inputEndX}" y2="125"/>
+
+            <text class="signal-label-svg"
+                x="17" y="65">A</text>
+
+            <text class="signal-label-svg"
+                x="17" y="125">B</text>
+        `;
+
+    }
+
+    if (gate === "AND" || isNand) {
+
+        body = `
+            <path class="gate-body"
+                d="
+                    M125 45
+                    L165 45
+                    A50 50 0 0 1 165 145
+                    L125 145
+                    Z
+                "/>
+        `;
+
+    }
+
+    else if (gate === "OR" || isNor) {
+
+        body = `
+            <path class="gate-body"
+                d="
+                    M125 45
+                    Q155 95 125 145
+                    Q190 145 245 95
+                    Q190 45 125 45
+                    Z
+                "/>
+        `;
+
+    }
+
+    else if (isExclusive) {
+
+        body = `
+            <path class="gate-body"
+                d="
+                    M125 45
+                    Q155 95 125 145
+                    Q190 145 245 95
+                    Q190 45 125 45
+                    Z
+                "/>
+
+            <path class="gate-body"
+                d="
+                    M105 45
+                    Q135 95 105 145
+                "/>
+        `;
+
+    }
+
+    else if (isNot) {
+
+        body = `
+            <path class="gate-body"
+                d="
+                    M125 45
+                    L125 145
+                    L225 95
+                    Z
+                "/>
+        `;
+
+    }
+
+    if (isNot) {
+
+        outputPart = `
+            <circle class="gate-bubble"
+                cx="233" cy="95" r="8"/>
+
+            <line class="gate-wire"
+                x1="245" y1="95"
+                x2="330" y2="95"/>
+        `;
+
+    }
+
+    else if (isNand) {
+
+        outputPart = `
+            <circle class="gate-bubble"
+                cx="223" cy="95" r="8"/>
+
+            <line class="gate-wire"
+                x1="235" y1="95"
+                x2="330" y2="95"/>
+        `;
+
+    }
+
+    else if (isNor || isXnor) {
+
+        outputPart = `
+            <circle class="gate-bubble"
+                cx="253" cy="95" r="8"/>
+
+            <line class="gate-wire"
+                x1="264" y1="95"
+                x2="330" y2="95"/>
+        `;
+
+    }
+
+    else if (gate === "AND") {
+
+        outputPart = `
+            <line class="gate-wire"
+                x1="219" y1="95"
+                x2="330" y2="95"/>
+        `;
+
+    }
+
+    else if (gate === "OR" || isXor) {
+
+        outputPart = `
+            <line class="gate-wire"
+                x1="250" y1="95"
+                x2="330" y2="95"/>
+        `;
+
+    }
+
+    return `
+        <svg
+            viewBox="0 0 355 190"
+            width="100%"
+            height="190"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="${gate} logic gate diagram">
+
+            ${body}
+            ${inputs}
+            ${outputPart}
+
+            <text class="signal-label-svg"
+                x="340" y="95">Y</text>
+
+        </svg>
+    `;
+
+}
+
+// =====================================
+// UPDATE GATE SYMBOL
+// =====================================
+
+function updateGateSymbol(gate) {
+
+    gateSymbol.innerHTML = generateGateSVG(gate);
+
 }
 
 // =====================================
@@ -149,7 +362,12 @@ function updateSimulator() {
     simTitle.textContent =
         currentGate + " Gate Simulator";
 
-    logicSymbol.textContent = currentGate;
+    updateGateSymbol(currentGate);
+
+    if (gateTypeLabel) {
+        gateTypeLabel.textContent =
+            currentGate + " GATE";
+    }
 
     displayA.textContent = inputA;
     displayB.textContent = inputB;
@@ -168,12 +386,8 @@ function updateSimulator() {
     output.style.color =
         result === 1 ? "#35d69b" : "#dce8f7";
 
-    // BOOLEAN EXPRESSION
-
     expression.innerHTML =
         gateDetails[currentGate].expression;
-
-    // INFORMATION
 
     infoTitle.textContent =
         currentGate + " Gate";
@@ -185,6 +399,7 @@ function updateSimulator() {
         gateDetails[currentGate].description;
 
     updateBinaryButtons();
+
     generateTruthTable();
 
 }
@@ -209,6 +424,7 @@ function generateTruthTable() {
         for (let a = 0; a <= 1; a++) {
 
             const result = calculateOutput("NOT", a, 0);
+
             const row = document.createElement("tr");
 
             if (a === inputA) {
@@ -221,6 +437,7 @@ function generateTruthTable() {
             `;
 
             tableBody.appendChild(row);
+
         }
 
     } else {
@@ -254,9 +471,13 @@ function generateTruthTable() {
                 `;
 
                 tableBody.appendChild(row);
+
             }
+
         }
+
     }
+
 }
 
 // =====================================
@@ -318,29 +539,199 @@ resetBtn.addEventListener("click", () => {
 });
 
 // =====================================
-// NAVIGATION ACTIVE STATE
+// NAVIGATION ACTIVE STATE + SCROLL SPY
 // =====================================
 
 const navLinks = document.querySelectorAll(".nav-link");
+
+const dashboardLink =
+    document.querySelector('.nav-link[href="#dashboard"]');
+
+const navSections = [];
+
+navLinks.forEach(link => {
+
+    const href = link.getAttribute("href");
+
+    if (!href || !href.startsWith("#")) {
+        return;
+    }
+
+    if (href === "#dashboard" || href === "#information") {
+        return;
+    }
+
+    const section = document.querySelector(href);
+
+    if (section) {
+
+        navSections.push({
+            link: link,
+            section: section
+        });
+
+    }
+
+});
+
+// =====================================
+// UPDATE ACTIVE NAVIGATION
+// =====================================
+
+function setActiveNav(activeLink) {
+
+    navLinks.forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (activeLink) {
+        activeLink.classList.add("active");
+    }
+
+}
+
+// =====================================
+// CLICK NAVIGATION
+// =====================================
 
 navLinks.forEach(link => {
 
     link.addEventListener("click", () => {
 
-        navLinks.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
+        setActiveNav(link);
 
     });
 
 });
 
 // =====================================
+// IMPROVED SCROLL SPY
+// =====================================
+
+let scrollTicking = false;
+
+function updateScrollNavigation() {
+
+    const scrollY = window.scrollY;
+    const viewportHeight = window.innerHeight;
+
+    const documentHeight =
+        document.documentElement.scrollHeight;
+
+    // DASHBOARD
+
+    if (scrollY <= 80) {
+
+        setActiveNav(dashboardLink);
+        scrollTicking = false;
+        return;
+
+    }
+
+    // PAGE BOTTOM DETECTION
+
+    if (
+        scrollY + viewportHeight >= documentHeight - 10
+    ) {
+
+        const informationLink =
+            document.querySelector(
+                '.nav-link[href="#information"]'
+            );
+
+        if (informationLink) {
+            setActiveNav(informationLink);
+        }
+
+        scrollTicking = false;
+        return;
+
+    }
+
+    // SECTION POSITION DETECTION
+
+    const detectionPoint = viewportHeight * 0.30;
+
+    let activeLink = dashboardLink;
+
+    navSections.forEach(item => {
+
+        const sectionRect =
+            item.section.getBoundingClientRect();
+
+        if (sectionRect.top <= detectionPoint) {
+            activeLink = item.link;
+        }
+
+    });
+
+    // GATE INFORMATION DETECTION
+
+    const informationSection =
+        document.getElementById("information");
+
+    const informationLink =
+        document.querySelector(
+            '.nav-link[href="#information"]'
+        );
+
+    if (informationSection && informationLink) {
+
+        const infoRect =
+            informationSection.getBoundingClientRect();
+
+        if (
+            infoRect.top <= detectionPoint &&
+            infoRect.bottom > detectionPoint
+        ) {
+
+            activeLink = informationLink;
+
+        }
+
+    }
+
+    setActiveNav(activeLink);
+
+    scrollTicking = false;
+
+}
+
+// =====================================
+// SCROLL EVENT
+// =====================================
+
+window.addEventListener("scroll", () => {
+
+    if (!scrollTicking) {
+
+        scrollTicking = true;
+
+        window.requestAnimationFrame(
+            updateScrollNavigation
+        );
+
+    }
+
+}, { passive: true });
+
+// =====================================
+// INITIAL DETECTION
+// =====================================
+
+window.addEventListener("load", updateScrollNavigation);
+
+window.addEventListener("resize", updateScrollNavigation);
+
+updateScrollNavigation();
+
+// =====================================
 // START APPLICATION
 // =====================================
 
 updateSimulator();
+updateScrollNavigation();
 
-console.log("Digital Logic Simulator Started Successfully!");
+console.log(
+    "Digital Logic Simulator Started Successfully!"
+);
